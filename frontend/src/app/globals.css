@@ -1,0 +1,808 @@
+@import "tailwindcss";
+
+/* Warna diambil dari maskot: langit oranye, layar navy di dada, baju putih kebiruan. */
+:root {
+  color-scheme: light;
+  --sheet: #eceffa;
+  --surface: #ffffff;
+  --ink: #1e1d4c;
+  --muted: #5a5f82;
+  --line: #d0d5e8;
+  --late: #b8321a;
+  --hot: #c2560c;
+  --disc: #ffd08a;
+  --word: #1e1d4c;
+  --journey: linear-gradient(to top, #fba751, #f58733 16%, #d9573f 26%, #a03a5c 36%, #4b2a6b 52%, #1f1b50 70%, #0d0c28);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --sheet: #131230;
+  --surface: #201f4b;
+  --ink: #f1f2fb;
+  --muted: #a7acd0;
+  --line: #3b3a72;
+  --late: #ff9d87;
+  --hot: #ffb066;
+  --disc: #3f3a86;
+  --word: #f98f38;
+  --journey: linear-gradient(to top, #2c2766, #17163f 20%, #3a2560 38%, #1f1b50 62%, #0a0920);
+}
+
+@theme inline {
+  --color-sheet: var(--sheet);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-late: var(--late);
+  --color-hot: var(--hot);
+  --color-word: var(--word);
+  --color-disc: var(--disc);
+  --color-jet: #f98f38;
+  --color-navy: #1e1d4c;
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-bagel);
+}
+
+@layer base {
+  html {
+    scrollbar-color: var(--color-jet) transparent;
+  }
+
+  body {
+    background: var(--sheet);
+    color: var(--ink);
+  }
+
+  button,
+  select,
+  [type="checkbox"],
+  [type="radio"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-jet);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-jet);
+    color: var(--color-navy);
+  }
+
+  /* Bilah gulir di dalam kotak teks dan dialog. */
+  textarea,
+  dialog {
+    scrollbar-width: thin;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-transform active:scale-95 disabled:opacity-60;
+  }
+
+  .chip {
+    @apply h-10 rounded-full border border-line px-3.5 font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1;
+  }
+
+  .bubble {
+    @apply rounded-3xl rounded-bl-sm bg-white px-4 py-2 text-base font-semibold whitespace-nowrap text-navy;
+    animation: bubble 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+    transform-origin: 0 100%;
+  }
+
+  .modal {
+    @apply m-auto max-h-[calc(100dvh-2rem)] overflow-y-auto;
+    animation: modal 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+
+  .modal::backdrop {
+    background: rgb(13 12 40 / 0.7);
+  }
+
+  /* ---------- Si berang dan jetpack ---------- */
+  .berang {
+    display: block;
+    user-select: none;
+  }
+
+  /* Pergantian pose dianimasikan karena tiap bagian badan cukup berganti sudut. */
+  .limb {
+    transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  /* Gerak diam: seluruh rangka ikut bergerak, bukan hanya tangan. */
+  .rig {
+    transform-origin: 412px 1200px;
+    animation: sway-body 1.9s ease-in-out infinite alternate;
+  }
+
+  .rig-float {
+    transform-origin: 412px 760px;
+    animation-duration: 1.5s;
+  }
+
+  .head {
+    animation: nod 1.9s -0.5s ease-in-out infinite alternate;
+  }
+
+  .rig-float .head {
+    animation-duration: 1.5s;
+  }
+
+  .rig-float .leg {
+    animation: kick 0.95s ease-in-out infinite alternate;
+  }
+
+  .rig-float .leg-right {
+    animation-delay: -0.95s;
+  }
+
+  .arm-upper {
+    animation: arm-sway 1.5s -0.3s ease-in-out infinite alternate;
+  }
+
+  .arm-lower {
+    animation: arm-sway 1.5s -0.7s ease-in-out infinite alternate;
+  }
+
+  .arm-lower.waving {
+    animation: wave 0.42s ease-in-out infinite alternate;
+  }
+
+  .tail {
+    transform-origin: 230px 900px;
+    animation: wag 0.9s ease-in-out infinite alternate;
+  }
+
+  .berang-still * {
+    animation: none;
+  }
+
+  .iris {
+    transform: translate(calc(var(--look-x, -0.9) * 24px), calc(var(--look-y, 0.1) * 16px));
+  }
+
+  .eyelid {
+    transform: scaleY(0);
+    transform-origin: 330px 276px;
+    animation: blink 4.6s infinite;
+  }
+
+  .spin-eye {
+    transform-origin: 332px 340px;
+    animation: tumble 1.6s linear infinite;
+  }
+
+  .thrust {
+    transform: scaleY(var(--thrust, 1));
+    opacity: var(--flame, 1);
+  }
+
+  .flame {
+    animation: flicker 0.32s ease-in-out infinite alternate;
+  }
+
+  .boost {
+    transform-origin: 412px 928px;
+    animation: boost 1.5s ease-out;
+  }
+
+  .hover {
+    animation: hover 3.6s ease-in-out infinite alternate;
+  }
+
+  .drift {
+    animation: hover 3s ease-in-out infinite alternate;
+  }
+
+  .tumble {
+    animation: tumble 14s linear infinite;
+  }
+
+  .twinkle {
+    animation: twinkle 2.6s ease-in-out infinite alternate;
+  }
+
+  /* ---------- Layar pembuka ---------- */
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    animation: fall 0.6s 1.65s cubic-bezier(0.7, 0, 0.4, 1) forwards;
+  }
+
+  [data-launched] .loader {
+    display: none;
+  }
+
+  .loader-sky {
+    position: absolute;
+    inset: auto 0 0;
+    height: 500%;
+    background: linear-gradient(to top, #fba751, #f58733 14%, #d9573f 30%, #7a3560 48%, #2a2460 66%, #15143a 80%);
+    animation: ascend 1.7s cubic-bezier(0.5, 0, 0.75, 0.6) forwards;
+  }
+
+  .loader-streaks {
+    position: absolute;
+    inset: 0;
+    animation: streaks 1.6s ease-in both;
+  }
+
+  .loader-streaks i {
+    position: absolute;
+    top: 0;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(transparent, #fff);
+    animation: streak linear infinite;
+  }
+
+  .loader-ground {
+    animation: fall 0.7s 0.15s cubic-bezier(0.6, 0, 1, 0.8) forwards;
+  }
+
+  .loader-berang {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    --thrust: 1.5;
+    animation: launch 1.75s forwards;
+  }
+
+  .loader-berang > .berang {
+    animation: shake 0.08s linear infinite;
+  }
+
+  .hero-rise {
+    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  html:not([data-launched]) .hero-rise {
+    animation-delay: 1.9s;
+  }
+
+  /* ---------- Halaman awal ---------- */
+  .journey-sky {
+    background: var(--journey);
+  }
+
+  .star-target {
+    position: absolute;
+    translate: -50% -50%;
+    animation: hover 2.2s ease-in-out infinite alternate;
+  }
+
+  .star-target svg {
+    transition: scale 0.35s cubic-bezier(0.5, -0.6, 0.7, 1);
+  }
+
+  .star-caught svg {
+    scale: 0;
+  }
+
+  /* ---------- Planet ---------- */
+  .planet-flag {
+    transform-origin: 0 -40px;
+    transform: scale(0);
+    transition: transform 0.45s cubic-bezier(0.3, 1.9, 0.5, 1);
+  }
+
+  .planet[data-done] .planet-flag {
+    transform: scale(1);
+  }
+
+  .planet-spin {
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+
+  .planet-check {
+    position: relative;
+    width: 4.75rem;
+    height: 4.75rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: scale 0.25s cubic-bezier(0.3, 1.9, 0.5, 1);
+  }
+
+  .planet-check:hover {
+    scale: 1.1;
+    rotate: -6deg;
+  }
+
+  .planet-check:active {
+    scale: 0.88;
+  }
+
+  .planet-check:has(:focus-visible) {
+    outline: 3px solid var(--color-jet);
+    outline-offset: 3px;
+  }
+
+  .planet-check-badge {
+    @apply absolute right-0 bottom-0 grid size-7 place-items-center rounded-full border-3 border-muted bg-surface text-transparent transition-colors;
+  }
+
+  .planet-check:hover .planet-check-badge {
+    @apply border-jet text-muted;
+  }
+
+  :checked ~ .planet-check-badge {
+    @apply border-jet bg-jet text-navy!;
+  }
+
+  .todo-card {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl bg-surface p-4 sm:gap-x-5 sm:pr-5;
+  }
+
+  .todo-done .planet {
+    filter: saturate(0.45);
+  }
+
+  .composer {
+    @apply rounded-[1.9rem] border-2 border-ink bg-surface;
+  }
+
+  .composer:focus-within {
+    @apply border-jet;
+  }
+
+  .priority {
+    @apply grid cursor-pointer justify-items-center rounded-2xl px-3 pb-2 opacity-60 transition hover:opacity-100 has-checked:bg-ink/8 has-checked:opacity-100 has-focus-visible:outline-3 has-focus-visible:outline-jet;
+  }
+
+  .priority svg {
+    transition: scale 0.3s cubic-bezier(0.3, 1.9, 0.5, 1);
+  }
+
+  .priority:has(:checked) svg {
+    scale: 1.12;
+  }
+
+  /* ---------- Jalur terbang ---------- */
+  .flight {
+    container-type: size;
+    position: relative;
+    overflow: hidden;
+    height: 11rem;
+    background: linear-gradient(to right, #f9983d, #ee7238 26%, #a8415a 50%, #3a2a6b 72%, #15143a);
+  }
+
+  .flight-berang {
+    position: absolute;
+    top: 50%;
+    left: 1.25rem;
+    height: 7.5rem;
+    transform: translate(calc(var(--p) * (100cqw - 12rem)), -50%) rotate(76deg);
+    transition: transform 1.4s cubic-bezier(0.35, 0, 0.15, 1);
+  }
+
+  .flight-bubble {
+    position: absolute;
+    top: 0.75rem;
+    left: min(calc(1.5rem + var(--p) * (100cqw - 12rem)), calc(100cqw - 15rem));
+  }
+
+  .flight-stop {
+    position: absolute;
+    top: 50%;
+    left: calc(4.5rem + var(--at) * (100cqw - 12rem));
+    transform: translate(-50%, -50%);
+  }
+
+  .flight-moon {
+    position: absolute;
+    top: 50%;
+    right: -3.25rem;
+    width: 8.5rem;
+    transform: translateY(-50%);
+  }
+
+  @variant lg {
+    .flight {
+      height: auto;
+      background: linear-gradient(to top, #f9983d, #ee7238 26%, #a8415a 50%, #3a2a6b 72%, #15143a);
+    }
+
+    .flight-berang {
+      top: auto;
+      bottom: 6rem;
+      left: 50%;
+      height: min(34cqh, 17rem);
+      transform: translate(-50%, calc(var(--p) * (min(34cqh, 17rem) + 12.5rem - 100cqh)));
+    }
+
+    .flight-bubble {
+      top: auto;
+      left: 50%;
+      bottom: calc(6.5rem + min(34cqh, 17rem) + var(--p) * (100cqh - 12.5rem - min(34cqh, 17rem)));
+      max-width: 48%;
+      white-space: normal;
+    }
+
+    .flight-stop {
+      top: auto;
+      left: 50%;
+      bottom: calc(6rem + min(17cqh, 8.5rem) + var(--at) * (100cqh - 12.5rem - min(34cqh, 17rem)));
+      transform: translate(-50%, 50%);
+    }
+
+    .flight-moon {
+      top: -7rem;
+      right: auto;
+      left: 50%;
+      width: 15rem;
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ---------- Mode fokus ---------- */
+  .focus-mode {
+    @apply m-0 h-dvh max-h-none w-screen max-w-none flex-col items-center justify-evenly gap-4 overflow-hidden bg-linear-to-b from-[#0d0c28] to-[#3a2560] px-5 py-8 text-center text-white open:flex;
+  }
+
+  .orbit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(78vw, 54svh);
+    aspect-ratio: 1;
+    margin-block: 2.5rem;
+  }
+
+  .orbit > .planet {
+    translate: 0 -18%;
+  }
+
+  .orbit-arm {
+    position: absolute;
+    inset: 4%;
+  }
+
+  .orbit-berang {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 30%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  /* ---------- Scrollbar si berang (khusus mouse) ---------- */
+  .flight-scrollbar {
+    display: none;
+  }
+
+  @media (pointer: fine) and (min-width: 768px) {
+    html[data-scrollbar="custom"] {
+      scrollbar-width: none;
+    }
+
+    .flight-scrollbar:not([hidden]) {
+      position: fixed;
+      top: 5rem;
+      right: 0.25rem;
+      bottom: 6.5rem;
+      z-index: 35;
+      display: block;
+      width: 2.25rem;
+      cursor: pointer;
+      touch-action: none;
+      container-type: size;
+    }
+
+    .flight-scrollbar::before {
+      content: "";
+      position: absolute;
+      inset: 1rem auto 1rem calc(50% - 3px);
+      width: 6px;
+      border-radius: 3px;
+      background: color-mix(in srgb, #8a8fc0 55%, transparent);
+    }
+
+    .flight-scrollbar-thumb {
+      --at: 0;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2rem;
+      height: 3.5rem;
+      transform: translate(-50%, calc(var(--at) * (100cqh - 3.5rem)));
+      cursor: grab;
+    }
+
+    .flight-scrollbar:active .flight-scrollbar-thumb {
+      cursor: grabbing;
+    }
+
+    .flight-scrollbar-thumb .berang {
+      width: 100%;
+      transition:
+        rotate 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+        scale 0.2s;
+    }
+
+    .flight-scrollbar:hover .berang {
+      scale: 1.2;
+    }
+
+    [data-fly="down"] .berang {
+      rotate: 180deg;
+    }
+  }
+
+  /* ---------- Tombol bantuan dan tur ---------- */
+  .help-button {
+    @apply fixed right-4 bottom-4 z-40 size-17 rounded-full transition-transform hover:scale-110 active:scale-90 md:right-6 md:bottom-5;
+  }
+
+  .help-hint {
+    @apply pointer-events-none absolute right-[calc(100%+0.75rem)] bottom-4 rounded-3xl rounded-br-sm bg-navy px-4 py-2 font-semibold whitespace-nowrap text-white;
+    transform-origin: 100% 100%;
+    animation: bubble 0.4s 5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+
+  [data-helped] .help-hint {
+    display: none;
+  }
+
+  .tour-spot {
+    position: absolute;
+    opacity: 0;
+    border-radius: 2rem;
+    box-shadow:
+      0 0 0 4px var(--color-jet),
+      0 0 0 200vmax rgb(13 12 40 / 0.72);
+    transition:
+      top 0.25s,
+      left 0.25s,
+      width 0.25s,
+      height 0.25s,
+      opacity 0.3s;
+  }
+
+  .tour-card {
+    position: absolute;
+    width: min(23rem, calc(100vw - 2rem));
+    opacity: 0;
+    transition:
+      left 0.35s cubic-bezier(0.3, 1.3, 0.5, 1),
+      top 0.35s cubic-bezier(0.3, 1.3, 0.5, 1),
+      opacity 0.3s;
+  }
+
+  .tour-berang {
+    position: absolute;
+    top: -6.5rem;
+    right: 3.5rem;
+    height: 11rem;
+    animation: peek 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+}
+
+@keyframes flicker {
+  from {
+    scale: 1 0.86;
+  }
+  to {
+    scale: 0.9 1.06;
+  }
+}
+
+@keyframes boost {
+  20% {
+    scale: 1.15 1.7;
+  }
+}
+
+@keyframes sway-body {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 2deg;
+  }
+}
+
+@keyframes nod {
+  from {
+    rotate: -3deg;
+    translate: 0 0;
+  }
+  to {
+    rotate: 3.5deg;
+    translate: 0 7px;
+  }
+}
+
+@keyframes kick {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+
+@keyframes arm-sway {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+
+@keyframes wave {
+  from {
+    rotate: -36deg;
+  }
+  to {
+    rotate: 2deg;
+  }
+}
+
+@keyframes wag {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(0);
+  }
+  97% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hover {
+  to {
+    translate: 0 -12px;
+  }
+}
+
+@keyframes sway {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
+
+@keyframes tumble {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 70vh;
+  }
+}
+
+@keyframes toast {
+  from {
+    translate: 0 200%;
+  }
+}
+
+@keyframes bubble {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes modal {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.94;
+  }
+}
+
+@keyframes peek {
+  from {
+    translate: 0 4rem;
+  }
+}
+
+@keyframes shake {
+  25% {
+    translate: -4px 2px;
+  }
+  75% {
+    translate: 4px -2px;
+  }
+}
+
+/* Menunduk sebentar, melaju, lalu melesat keluar layar. */
+@keyframes launch {
+  0% {
+    translate: 0 26svh;
+    scale: 1;
+  }
+  14% {
+    translate: 0 31svh;
+    scale: 1.12 0.88;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  70% {
+    translate: 0 -2svh;
+    scale: 0.96 1.06;
+  }
+  80% {
+    translate: 0 5svh;
+    scale: 1.08 0.92;
+    animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6);
+  }
+  100% {
+    translate: 0 -120svh;
+    scale: 0.7 1.6;
+  }
+}
+
+@keyframes ascend {
+  to {
+    translate: 0 80%;
+  }
+}
+
+@keyframes streaks {
+  from {
+    opacity: 0;
+    scale: 1 0.3;
+  }
+  to {
+    opacity: 0.85;
+    scale: 1 1;
+  }
+}
+
+@keyframes streak {
+  from {
+    translate: 0 -50svh;
+  }
+  to {
+    translate: 0 110svh;
+  }
+}
+
+@keyframes fall {
+  to {
+    translate: 0 115%;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
