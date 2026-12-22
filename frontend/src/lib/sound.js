@@ -3,7 +3,6 @@ let context;
 
 const SOUNDS = {
   pop: [{ from: 420, to: 760, at: 0, length: 0.09 }],
-  star: [{ from: 880, to: 1320, at: 0, length: 0.12 }],
   done: [
     { from: 523, to: 523, at: 0, length: 0.12 },
     { from: 659, to: 659, at: 0.09, length: 0.12 },

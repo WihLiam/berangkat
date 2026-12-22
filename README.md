@@ -2,6 +2,8 @@
 
 To-do list bertenaga jetpack. Setiap tugas adalah planet: selesaikan tugasnya, tancapkan benderanya, dan si berang terbang satu tingkat lebih dekat ke bulan.
 
+**[Buka website](https://berangkat-sigma.vercel.app)** · API: https://berangkat-production.up.railway.app
+
 **Next.js 16** (frontend) + **Laravel 13** (API) + **Tailwind CSS 4** + **SQLite / PostgreSQL**
 
 ![Halaman awal](docs/beranda.jpg)
@@ -22,7 +24,7 @@ To-do list bertenaga jetpack. Setiap tugas adalah planet: selesaikan tugasnya, t
 
 **Tambahan**
 
-- Halaman awal yang diterbangkan dengan scroll, lengkap dengan mini-game tangkap bintang
+- Halaman awal yang diterbangkan dengan scroll, dari bumi sampai bulan
 - Maskot vektor dengan banyak pose yang bereaksi terhadap isi daftar dan mengikuti kursor
 - Tandai selesai, edit, dan urungkan hapus
 - Tenggat, prioritas, saring status, dan urutkan

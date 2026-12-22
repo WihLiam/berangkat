@@ -34,16 +34,14 @@ export default function QuickAdd() {
 
   return (
     <form onSubmit={submit}>
-      <label htmlFor="quick-name" className="font-semibold">
-        Mau menyelesaikan apa hari ini?
-      </label>
-      <div className="mt-2 flex rounded-full border border-line bg-surface p-1.5 text-ink focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-navy in-data-[theme=dark]:focus-within:outline-jet">
+      <div className="flex rounded-full border border-line bg-surface p-1.5 text-ink focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-navy in-data-[theme=dark]:focus-within:outline-jet">
         <input
           id="quick-name"
           name="name"
           maxLength={120}
           autoComplete="off"
-          placeholder="Revisi proposal"
+          aria-label="Nama tugas baru"
+          placeholder="Nama tugas baru"
           className="min-w-0 flex-1 bg-transparent px-4 outline-none placeholder:text-muted"
         />
         <button disabled={busy} className="btn bg-navy px-5 text-white in-data-[theme=dark]:bg-jet in-data-[theme=dark]:text-navy">
