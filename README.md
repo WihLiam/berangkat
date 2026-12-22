@@ -34,7 +34,7 @@ To-do list bertenaga jetpack. Setiap tugas adalah planet: selesaikan tugasnya, t
 
 ## Menjalankan di komputer sendiri
 
-Butuh PHP 8.3+, Composer, dan Node.js 20.9+.
+Butuh PHP 8.4+, Composer, dan Node.js 20.9+.
 
 ```bash
 # Terminal 1: API di http://localhost:8000
